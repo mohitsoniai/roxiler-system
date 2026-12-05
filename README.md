@@ -1,8 +1,30 @@
 # StoreRate — Full-Stack Store Rating Web Application
 
-A production-style, role-based Store Rating Web Application built with React, Vite, Node.js, Express, PostgreSQL, and Prisma ORM.
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-4169E1?logo=postgresql&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-6.x-2D3748?logo=prisma&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+A full-stack, role-based **Store Rating Web Application** built with React, Vite, Node.js, Express, PostgreSQL, and Prisma ORM.
 
 It provides a unified authentication portal that routes users to dedicated dashboards based on their role (`ADMIN`, `USER`, or `STORE_OWNER`), enforces backend role-based authorization, validates all inputs on both client and server, and dynamically calculates store average ratings from submitted reviews.
+
+---
+
+## Role Permissions Matrix
+
+| Capability | Admin (`ADMIN`) | Normal User (`USER`) | Store Owner (`STORE_OWNER`) |
+| :--- | :---: | :---: | :---: |
+| Unified Login & Logout | Yes | Yes | Yes |
+| Public Self-Registration (`/signup`) | — | Yes | — |
+| Change Password | — | Yes | Yes |
+| View Platform Stats (Users / Stores / Ratings) | Yes | — | — |
+| Create Users (Any Role) & Stores | Yes | — | — |
+| Filter, Sort & Paginate Users & Stores | Yes | Stores Only | Own Ratings |
+| Search Stores & Submit / Edit 1–5 Ratings | — | Yes | — |
+| View Own Store Average Rating & Raters | — | — | Yes |
 
 ---
 
@@ -47,8 +69,12 @@ It provides a unified authentication portal that routes users to dedicated dashb
 
 ```text
 store-rating-app/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # CI workflow (backend unit tests + frontend build)
 ├── backend/
 │   ├── prisma/
+│   │   ├── migrations/            # Prisma PostgreSQL SQL migrations
 │   │   ├── schema.prisma          # PostgreSQL models & constraints
 │   │   └── seed.js                # Idempotent demo data seeder
 │   ├── src/
@@ -85,6 +111,7 @@ store-rating-app/
 │   ├── vite.config.js
 │   └── package.json
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -147,7 +174,7 @@ cd backend
 npm install
 ```
 
-Create `backend/.env` from `backend/.env.example`:
+Create `backend/.env` (directly inside `backend/`, not inside `backend/tests/`) from `backend/.env.example`:
 ```env
 NODE_ENV=development
 PORT=5000
@@ -282,3 +309,9 @@ npm test
 - Refresh token rotation & HTTP-only cookie session option.
 - Store categories, pagination page-size selector, and CSV export for Admins.
 - Automated Playwright/Cypress end-to-end UI test suite.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
